@@ -24,6 +24,7 @@ const el = {
   btnClear: document.getElementById("btnClear"),
   btnOpenUpwork: document.getElementById("btnOpenUpwork"),
   btnRefresh: document.getElementById("btnRefresh"),
+  btnDashboard: document.getElementById("btnDashboard"),
 };
 
 // ── State ─────────────────────────────────────────────────────────────────
@@ -47,6 +48,14 @@ document.addEventListener("DOMContentLoaded", () => {
   el.btnOpenUpwork.addEventListener("click", () => {
     chrome.tabs.create({ url: UPWORK_SEARCH_URL });
   });
+  el.btnDashboard.addEventListener("click", () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL("dashboard/dashboard.html") });
+  });
+});
+
+// Clean up poll timer when popup closes
+window.addEventListener("unload", () => {
+  if (pollTimer) clearInterval(pollTimer);
 });
 
 // ── Data refresh ──────────────────────────────────────────────────────────
@@ -151,7 +160,11 @@ function buildMatchItem(match) {
 }
 
 function showEmpty(message) {
-  el.matchList.innerHTML = `<div class="empty">${escapeHtml(message)}</div>`;
+  el.matchList.innerHTML = "";
+  const div = document.createElement("div");
+  div.className = "empty";
+  div.textContent = message;
+  el.matchList.appendChild(div);
 }
 
 // ── Controls ──────────────────────────────────────────────────────────────

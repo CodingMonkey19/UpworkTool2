@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upwork Job Monitor — Dashboard</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f172a; color: #e2e8f0; min-height: 100vh;
+    }
+
+    /* Status bar */
+    .status-bar {
+      position: sticky; top: 0; z-index: 100;
+      background: #1e293b; border-bottom: 1px solid #334155;
+      padding: 12px 24px; display: flex; align-items: center; gap: 24px;
+    }
+    .status-bar h1 { font-size: 1rem; font-weight: 700; color: #0ea5e9; flex-shrink: 0; }
+    .status-stats { display: flex; gap: 20px; flex: 1; }
+    .status-stat { font-size: 0.8rem; color: #94a3b8; }
+    .status-stat strong { color: #e2e8f0; font-size: 1.1rem; margin-right: 4px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; }
+    .status-dot.online { background: #22c55e; }
+
+    /* Container */
+    .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+    /* Match card */
+    .match-card {
+      background: #1e293b; border-radius: 12px; margin-bottom: 20px;
+      overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.3);
+    }
+    .card-header {
+      background: #0ea5e9; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-header h2 { font-size: 1rem; color: #fff; font-weight: 700; flex: 1; margin-right: 12px; }
+    .card-score {
+      background: rgba(255,255,255,.2); color: #fff; padding: 2px 10px;
+      border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    }
+
+    .card-section { padding: 14px 20px; border-bottom: 1px solid #334155; }
+    .card-section:last-child { border-bottom: none; }
+    .section-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: #94a3b8; margin-bottom: 8px;
+    }
+
+    .kv-grid { display: grid; grid-template-columns: 130px 1fr; gap: 4px 12px; font-size: 0.85rem; }
+    .kv-label { color: #94a3b8; }
+    .kv-value { color: #e2e8f0; }
+    .kv-value a { color: #38bdf8; text-decoration: none; word-break: break-all; }
+    .kv-value a:hover { text-decoration: underline; }
+
+    .skills-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .skill-tag {
+      background: #1e3a5f; color: #93c5fd; padding: 2px 8px;
+      border-radius: 4px; font-size: 0.75rem;
+    }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700;
+    }
+    .badge-low { background: #166534; color: #bbf7d0; }
+    .badge-medium { background: #854d0e; color: #fef08a; }
+    .badge-high { background: #9a3412; color: #fed7aa; }
+    .badge-critical { background: #7f1d1d; color: #fecaca; }
+
+    .summary-text { font-size: 0.88rem; line-height: 1.6; color: #cbd5e1; margin-bottom: 8px; }
+    .list { margin: 0; padding-left: 18px; font-size: 0.85rem; color: #cbd5e1; line-height: 1.7; }
+
+    .hook-box {
+      background: #0f172a; border-left: 3px solid #0ea5e9;
+      padding: 10px 14px; border-radius: 4px; font-style: italic;
+      font-size: 0.88rem; color: #e2e8f0; margin-bottom: 12px;
+    }
+    .objection-box {
+      background: #1e3a5f; border-radius: 6px; padding: 8px 12px;
+      margin-bottom: 6px; font-size: 0.82rem; color: #bfdbfe; line-height: 1.5;
+    }
+
+    /* Proposal textarea */
+    .proposal-textarea {
+      width: 100%; min-height: 150px; background: #0f172a; color: #cbd5e1;
+      border: 1px solid #334155; border-radius: 8px; padding: 12px;
+      font-family: inherit; font-size: 0.85rem; line-height: 1.6;
+      resize: vertical;
+    }
+    .proposal-textarea:focus { outline: none; border-color: #0ea5e9; }
+
+    /* Action buttons */
+    .card-actions {
+      padding: 10px 20px; display: flex; gap: 8px;
+      background: #1e293b; border-top: 1px solid #334155;
+    }
+    .action-btn {
+      padding: 6px 14px; border: 1px solid #475569; border-radius: 6px;
+      background: transparent; color: #94a3b8; font-size: 0.78rem;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .action-btn:hover { background: #334155; color: #e2e8f0; border-color: #64748b; }
+    .action-btn.active { background: #0ea5e9; color: #fff; border-color: #0ea5e9; }
+
+    /* Status badge on card */
+    .card-status {
+      font-size: 0.7rem; padding: 2px 8px; border-radius: 4px;
+      text-transform: uppercase; font-weight: 700; letter-spacing: .05em;
+    }
+    .status-new { background: #1e3a5f; color: #93c5fd; }
+    .status-notified { background: #854d0e; color: #fef08a; }
+    .status-opened { background: #166534; color: #bbf7d0; }
+    .status-applied { background: #7c3aed; color: #ddd6fe; }
+    .status-archived { background: #374151; color: #9ca3af; }
+
+    .empty-state {
+      text-align: center; padding: 60px 20px; color: #64748b; font-size: 1rem;
+    }
+
+    /* Copy button */
+    .copy-btn {
+      margin-top: 8px; padding: 4px 12px; background: #334155; color: #94a3b8;
+      border: none; border-radius: 4px; font-size: 0.75rem; cursor: pointer;
+    }
+    .copy-btn:hover { background: #475569; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="status-bar">
+    <h1>Upwork Job Monitor</h1>
+    <div class="status-stats">
+      <div class="status-stat"><strong id="jobsToday">0</strong> jobs today</div>
+      <div class="status-stat"><strong id="matchesToday">0</strong> matches</div>
+      <div class="status-stat">Last scan: <strong id="lastScan">&mdash;</strong></div>
+    </div>
+    <div class="status-dot" id="statusDot"></div>
+  </div>
+
+  <div class="container" id="matchContainer">
+    <div class="empty-state" id="emptyState">Loading matches...</div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

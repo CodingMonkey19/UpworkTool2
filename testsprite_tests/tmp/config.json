@@ -1,0 +1,20 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:8585/dashboard.html",
+  "executionArgs": {
+    "projectName": "UpWork Tracking tool",
+    "projectPath": "C:\\Users\\Mega Store\\Documents\\UpWork Tracking tool-20260314T053451Z-3-001\\UpWork Tracking tool",
+    "testIds": [
+      "TC004"
+    ],
+    "additionalInstruction": "CONTEXT: The dashboard is served at http://localhost:8585/dashboard.html. The Flask API is at http://localhost:8484 with existing matches.\n\nThe dashboard loads data asynchronously via fetch(). Wait at least 3-5 seconds after navigation for match cards to render.\n\nIMPORTANT FOR TC004: Previous tests have already changed some job statuses. The cards may show \"applied\", \"opened\", etc. The test should:\n1. Navigate to /dashboard.html and wait for cards to load\n2. Note the CURRENT status of the first card (whatever it is)\n3. Click an action button with a DIFFERENT status than the current one\n4. Verify the badge text changed to the new status\n5. Do the same for a second card\n\nEach card has 3 action buttons: \"Mark as Opened\" (→opened), \"Mark as Applied\" (→applied), \"Archive\" (→archived).\nThe status badge is .card-status inside .card-header.\nWait 2 seconds after each button click for the async PATCH to complete before checking the badge.",
+    "serverMode": "production",
+    "envs": {
+      "API_KEY": "sk-user-EgFhiznOCJpkaCg4ToS7dtti7nIqeOHHdqaAuVQV4UMQBJtF591zEf5h61paLJfYTZwHdnD2u_4048sA7Ojvs5AhtfRcsLnFVsypnixdgSBjCjiwbHbZP8ocRsfXYpsiby4"
+    }
+  },
+  "serverPort": 32773,
+  "proxy": "http://7da60b64-43ea-4eca-ace2-9b2a6b213bb9:Z7LHRVAeRezxt3EGujdw6c5pYhPZ3YHn@tun.testsprite.com:8080"
+}

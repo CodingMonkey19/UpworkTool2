@@ -156,6 +156,13 @@ def get_stats_today():
     }
 
 
+def get_entry(job_id):
+    """Return a ledger entry by job ID, or None if not found."""
+    with _lock:
+        data = _load()
+        return data.get(job_id)
+
+
 def purge_expired(days=30):
     """Remove ledger entries older than `days` days. Returns count removed."""
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)

@@ -10,7 +10,7 @@ import time
 
 import requests
 
-from tools.load_config import get_env
+from load_config import get_env
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +50,7 @@ def _format_client(job: dict) -> str:
         parts.append(f"${spent:,.0f} spent")
     feedback = client.get("totalFeedback")
     reviews = client.get("totalReviews")
-    if feedback is not None and reviews:
+    if feedback is not None and reviews is not None:
         parts.append(f"{feedback:.1f}★ ({reviews} reviews)")
     verified = client.get("paymentVerified")
     if verified is True:

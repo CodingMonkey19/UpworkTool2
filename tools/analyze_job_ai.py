@@ -1,6 +1,6 @@
 """LLM-powered job analysis for the WAT pipeline.
 
-Calls Claude API with structured prompts and validates JSON output against
+Calls OpenAI API with structured prompts and validates JSON output against
 AI_OUTPUT_SCHEMA. Caches results to avoid redundant API calls.
 """
 
@@ -9,18 +9,18 @@ import logging
 import time
 from pathlib import Path
 
-from anthropic import Anthropic, APIError, APIStatusError
+from openai import OpenAI, APIError, APIStatusError
 
-from tools.load_config import get_env
-from tools.schema_validator import validate_ai_output
-from tools.build_ai_prompt import build_prompt
+from load_config import get_env
+from schema_validator import validate_ai_output
+from build_ai_prompt import build_prompt
 
 logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).parent.parent
 CACHE_DIR = PROJECT_ROOT / ".tmp" / "ai_cache"
 
-MODEL = "claude-sonnet-4-20250514"
+MODEL = "gpt-4o"
 MAX_TOKENS = 2048
 MAX_RETRIES = 3
 
@@ -75,7 +75,7 @@ def _extract_json(text: str) -> dict:
 
 
 def analyze_job(job: dict, freelancer_profile: dict) -> dict | None:
-    """Analyse a job using the Claude API.
+    """Analyse a job using the OpenAI API.
 
     Checks the cache first. On cache miss, calls the API with up to MAX_RETRIES
     attempts on malformed JSON. Validates the result against AI_OUTPUT_SCHEMA.
@@ -103,12 +103,12 @@ def analyze_job(job: dict, freelancer_profile: dict) -> dict | None:
 
     # --- API client ---
     try:
-        api_key = get_env("ANTHROPIC_API_KEY", required=True)
+        api_key = get_env("OPENAI_API_KEY", required=True)
     except EnvironmentError as e:
         logger.error("Cannot analyse job %s: %s", job_id, e)
         return None
 
-    client = Anthropic(api_key=api_key)
+    client = OpenAI(api_key=api_key)
 
     last_error: str | None = None
     retry_suffix = ""
@@ -117,11 +117,13 @@ def analyze_job(job: dict, freelancer_profile: dict) -> dict | None:
         messages = [{"role": "user", "content": user_prompt + retry_suffix}]
 
         try:
-            response = client.messages.create(
+            response = client.chat.completions.create(
                 model=MODEL,
                 max_tokens=MAX_TOKENS,
-                system=system_prompt,
-                messages=messages,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    *messages,
+                ],
             )
         except APIStatusError as e:
             logger.error(
@@ -145,7 +147,7 @@ def analyze_job(job: dict, freelancer_profile: dict) -> dict | None:
             time.sleep(2 ** attempt)
             continue
 
-        raw_text = response.content[0].text if response.content else ""
+        raw_text = response.choices[0].message.content if response.choices else ""
 
         # --- Parse JSON ---
         try:

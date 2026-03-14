@@ -165,6 +165,7 @@ chrome.notifications.onButtonClicked.addListener((notifId, buttonIndex) => {
 });
 
 chrome.notifications.onClicked.addListener((notifId) => {
+  chrome.storage.session.remove(`notif_url_${notifId}`).catch(() => {});
   chrome.notifications.clear(notifId);
 });
 
@@ -199,6 +200,21 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     lastKnownMatchCount = 0;
     sendResponse({ ok: true });
   }
+
+  if (message.type === "SESSION_EXPIRED") {
+    chrome.notifications.create("session_expired_" + Date.now(), {
+      type: "basic",
+      iconUrl: "../icons/icon48.png",
+      title: "Upwork Session Expired",
+      message: "Your Upwork session has expired. Please log in again to continue monitoring.",
+      priority: 2,
+    });
+    sendResponse({ ok: true });
+    return;
+  }
+
+  // Default: unknown message type
+  sendResponse({ ok: false, error: "Unknown message type: " + message.type });
 });
 
 console.log("[UWMonitor SW] Service worker started.");

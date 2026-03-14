@@ -1,0 +1,142 @@
+[
+  {
+    "id": "job_001",
+    "title": "Full-Stack Python Developer for SaaS Dashboard",
+    "description": "We need an experienced Python developer to build a SaaS dashboard using Flask and React. The project involves creating RESTful APIs, integrating Stripe payments, and deploying to AWS. Must have experience with PostgreSQL and Redis. Timeline is 6 weeks.",
+    "publishedDateTime": "2026-03-14T10:30:00Z",
+    "budget": {
+      "type": "FIXED",
+      "amount": 5000,
+      "minHourly": null,
+      "maxHourly": null
+    },
+    "experienceLevel": "Expert",
+    "proposalCount": 12,
+    "skills": ["Python", "Flask", "React", "PostgreSQL", "AWS", "REST API"],
+    "url": "https://www.upwork.com/jobs/~01abc123def456",
+    "ciphertext": "~01abc123def456",
+    "client": {
+      "totalSpent": 45000,
+      "totalFeedback": 4.8,
+      "totalReviews": 32,
+      "totalHires": 28,
+      "paymentVerified": true,
+      "location": {
+        "country": "United States",
+        "city": "San Francisco"
+      }
+    }
+  },
+  {
+    "id": "job_002",
+    "title": "WordPress Website Redesign",
+    "description": "Looking for a WordPress developer to redesign our company website. Need modern design with WooCommerce integration. SEO optimization required. Budget is flexible for the right candidate.",
+    "publishedDateTime": "2026-03-14T09:15:00Z",
+    "budget": {
+      "type": "FIXED",
+      "amount": 800,
+      "minHourly": null,
+      "maxHourly": null
+    },
+    "experienceLevel": "Intermediate",
+    "proposalCount": 45,
+    "skills": ["WordPress", "WooCommerce", "CSS", "PHP", "SEO"],
+    "url": "https://www.upwork.com/jobs/~02bcd234efg567",
+    "ciphertext": "~02bcd234efg567",
+    "client": {
+      "totalSpent": 1200,
+      "totalFeedback": 4.2,
+      "totalReviews": 5,
+      "totalHires": 4,
+      "paymentVerified": true,
+      "location": {
+        "country": "United Kingdom",
+        "city": "London"
+      }
+    }
+  },
+  {
+    "id": "job_003",
+    "title": "Machine Learning Engineer - NLP Pipeline",
+    "description": "We are building an NLP pipeline for document classification and entity extraction. Need someone experienced with transformers, spaCy, and Python. The system should process 10k documents per day. Looking for a blockchain and crypto expert too.",
+    "publishedDateTime": "2026-03-14T08:00:00Z",
+    "budget": {
+      "type": "HOURLY",
+      "amount": null,
+      "minHourly": 60,
+      "maxHourly": 100
+    },
+    "experienceLevel": "Expert",
+    "proposalCount": 5,
+    "skills": ["Python", "Machine Learning", "NLP", "spaCy", "TensorFlow"],
+    "url": "https://www.upwork.com/jobs/~03cde345fgh678",
+    "ciphertext": "~03cde345fgh678",
+    "client": {
+      "totalSpent": 120000,
+      "totalFeedback": 4.9,
+      "totalReviews": 58,
+      "totalHires": 52,
+      "paymentVerified": true,
+      "location": {
+        "country": "Germany",
+        "city": "Berlin"
+      }
+    }
+  },
+  {
+    "id": "job_004",
+    "title": "Data Entry Specialist Needed",
+    "description": "Simple data entry task. Copy information from PDFs into a spreadsheet. No special skills required. Just need someone who is accurate and fast. This is a crypto and blockchain project.",
+    "publishedDateTime": "2026-03-14T07:30:00Z",
+    "budget": {
+      "type": "HOURLY",
+      "amount": null,
+      "minHourly": 5,
+      "maxHourly": 10
+    },
+    "experienceLevel": "Entry",
+    "proposalCount": 80,
+    "skills": ["Data Entry", "Microsoft Excel", "Google Sheets"],
+    "url": "https://www.upwork.com/jobs/~04def456ghi789",
+    "ciphertext": "~04def456ghi789",
+    "client": {
+      "totalSpent": 50,
+      "totalFeedback": 3.0,
+      "totalReviews": 1,
+      "totalHires": 1,
+      "paymentVerified": false,
+      "location": {
+        "country": "India",
+        "city": "Mumbai"
+      }
+    }
+  },
+  {
+    "id": "job_005",
+    "title": "React Native Mobile App Developer",
+    "description": "Building a cross-platform mobile app for a fitness tracking startup. Need experience with React Native, TypeScript, and Firebase. The app will include real-time data sync, push notifications, and in-app purchases.",
+    "publishedDateTime": "2026-03-14T06:45:00Z",
+    "budget": {
+      "type": "FIXED",
+      "amount": 12000,
+      "minHourly": null,
+      "maxHourly": null
+    },
+    "experienceLevel": "Expert",
+    "proposalCount": 8,
+    "skills": ["React Native", "TypeScript", "Firebase", "iOS", "Android"],
+    "url": "https://www.upwork.com/jobs/~05efg567hij890",
+    "ciphertext": "~05efg567hij890",
+    "client": {
+      "totalSpent": 75000,
+      "totalFeedback": 4.7,
+      "totalReviews": 41,
+      "totalHires": 35,
+      "paymentVerified": true,
+      "location": {
+        "country": "Canada",
+        "city": "Toronto"
+      }
+    }
+  }
+]

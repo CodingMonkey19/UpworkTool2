@@ -207,6 +207,16 @@
 
         if (operationName === TARGET_OPERATION || isTargetQuery(body)) {
           const response = await originalFetch(input, init);
+
+          // Session expiry detection
+          if (response.status === 401 || response.status === 403) {
+            console.warn("[UWMonitor] Auth error detected — session may have expired");
+            try {
+              chrome.runtime.sendMessage({ type: "SESSION_EXPIRED", status: response.status });
+            } catch (_) {}
+            return response;
+          }
+
           // Clone so the original can still be consumed by the page
           const clone = response.clone();
           clone

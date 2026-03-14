@@ -7,3 +7,9 @@ __pycache__/
 node_modules/
 *.pem
 *.key
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/

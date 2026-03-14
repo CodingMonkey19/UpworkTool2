@@ -1,0 +1,102 @@
+[
+  {
+    "id": "TC001",
+    "title": "post jobs with valid batch process",
+    "description": "Test POST /jobs endpoint with a valid batch of job objects to verify schema validation, deduplication, filtering, scoring, optional AI analysis, and notification triggering. Confirm response includes new_matches array, filtered_out count, duplicates_skipped count, and processed_at timestamp."
+  },
+  {
+    "id": "TC002",
+    "title": "post jobs with missing jobs array",
+    "description": "Test POST /jobs endpoint with request body missing the jobs array to verify the server returns a 400 error with message 'missing jobs array'."
+  },
+  {
+    "id": "TC003",
+    "title": "post jobs with invalid job schema",
+    "description": "Test POST /jobs endpoint with jobs array containing invalid job object shapes to verify the server returns a 422 error with message 'schema validation failed'."
+  },
+  {
+    "id": "TC004",
+    "title": "post jobs with missing server configuration",
+    "description": "Test POST /jobs endpoint with valid payload but missing critical server configuration files to verify the server returns a 500 error with message 'configuration file missing'."
+  },
+  {
+    "id": "TC005",
+    "title": "get matches with default parameters",
+    "description": "Test GET /matches endpoint without query parameters to verify it returns a 200 response with an array of matches including job details, AI analysis if available, score, status, and total count."
+  },
+  {
+    "id": "TC006",
+    "title": "get matches with limit and status filter",
+    "description": "Test GET /matches endpoint with limit and status query parameters to verify it returns up to the specified number of matches filtered by status and includes total count."
+  },
+  {
+    "id": "TC007",
+    "title": "get matches with corrupted ledger",
+    "description": "Test GET /matches endpoint when the job ledger file is corrupted or cannot be loaded to verify the server returns a 500 error with message 'could not load matches'."
+  },
+  {
+    "id": "TC008",
+    "title": "get pipeline status successfully",
+    "description": "Test GET /status endpoint to verify it returns a 200 response with current pipeline status including status string, jobs_today count, matches_today count, and last_scan timestamp or null."
+  },
+  {
+    "id": "TC009",
+    "title": "get pipeline status with unavailable ledger",
+    "description": "Test GET /status endpoint when the job ledger is unavailable to verify the server returns a 500 error with message 'could not load status'."
+  },
+  {
+    "id": "TC010",
+    "title": "patch job status update lifecycle",
+    "description": "Test PATCH /jobs/{job_id}/status endpoint with valid status values to verify the job's lifecycle status is updated correctly, previous status is returned, and updated_at timestamp is included."
+  },
+  {
+    "id": "TC011",
+    "title": "job deduplication on repeated submission",
+    "description": "Test POST /jobs deduplication by sending the same job ID twice in separate requests. The second request should return duplicates_skipped=1 and new_matches=[] since the job is already in the ledger."
+  },
+  {
+    "id": "TC012",
+    "title": "export endpoint returns 503 when not configured",
+    "description": "Test POST /export endpoint to verify it returns 503 with error 'Google Sheets export not configured' when the export module is not available."
+  },
+  {
+    "id": "TC013",
+    "title": "patch job status with invalid status value",
+    "description": "Test PATCH /jobs/{job_id}/status with an invalid status string (e.g. 'deleted') to verify the server returns 400 with error describing valid statuses."
+  },
+  {
+    "id": "TC014",
+    "title": "patch job status for nonexistent job",
+    "description": "Test PATCH /jobs/nonexistent-id-999/status with a valid status to verify the server returns 404 with error 'Job not found'."
+  },
+  {
+    "id": "TC015",
+    "title": "patch job status with missing status field",
+    "description": "Test PATCH /jobs/{job_id}/status with request body that omits the 'status' field to verify the server returns 400 with error 'Request body must include status'."
+  },
+  {
+    "id": "TC016",
+    "title": "post jobs with empty jobs array",
+    "description": "Test POST /jobs with an empty jobs array {\"jobs\": []} to verify the server handles it gracefully — either returning 200 with empty new_matches or returning a validation error."
+  },
+  {
+    "id": "TC017",
+    "title": "post jobs multi-job batch with mixed validity",
+    "description": "Test POST /jobs with a batch of 3 jobs where all are valid but have different budget types (FIXED, HOURLY) and different client quality levels to verify the pipeline correctly processes, filters, and scores each job individually."
+  },
+  {
+    "id": "TC018",
+    "title": "get matches respects limit parameter",
+    "description": "Test GET /matches?limit=1 to verify the server returns at most 1 match even when more exist in the ledger."
+  },
+  {
+    "id": "TC019",
+    "title": "get matches filters by status parameter",
+    "description": "Test GET /matches?status=notified to verify only matches with 'notified' status are returned, excluding jobs with other statuses."
+  },
+  {
+    "id": "TC020",
+    "title": "full pipeline lifecycle end to end",
+    "description": "End-to-end test: (1) POST /jobs with a valid batch, (2) GET /matches to verify they appear, (3) PATCH one job to 'applied', (4) GET /matches?status=applied to confirm the update, (5) GET /status to verify counts reflect the activity."
+  }
+]

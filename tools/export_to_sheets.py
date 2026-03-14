@@ -12,7 +12,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools.load_config import get_env
+from load_config import get_env
 
 logger = logging.getLogger(__name__)
 

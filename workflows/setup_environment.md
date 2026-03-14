@@ -6,18 +6,27 @@ Set up the development environment for the Upwork Job Monitoring Tool.
 ## Prerequisites
 - Python 3.11+ installed
 - Chrome browser installed
+- Git installed
 - Active Upwork account (for extension to read your session)
-- Anthropic API key (for AI analysis in Phase 3)
+- Anthropic API key (for AI analysis — get at https://console.anthropic.com/)
 
 ## Steps
 
 ### 1. Python Environment
 ```bash
-cd "E:/Claude Master Mind/UpWork Tracking tool"
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+# source .venv/bin/activate
+
 pip install -r requirements.txt
 ```
 
 ### 2. Configure .env
+```bash
+cp .env.example .env
+```
 Edit `.env` and fill in your credentials:
 - `ANTHROPIC_API_KEY` — required for AI analysis
 - `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` — optional, for Telegram alerts

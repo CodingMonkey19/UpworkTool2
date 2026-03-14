@@ -1,0 +1,159 @@
+[
+  {
+    "id": "TC001",
+    "title": "Dashboard loads and shows job match cards with status badges",
+    "description": "Verifies the dashboard page renders job entries and shows visible status indicators for each job card.",
+    "category": "Job Lifecycle Tracking & Export",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify page title contains \"Dashboard\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \".match-card\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \".match-card .action-btn\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \".match-card\" shows a visible status badge"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Mark a job as Applied updates the status badge",
+    "description": "Verifies clicking the action button on a job card changes the job status to Applied in the UI.",
+    "category": "Job Lifecycle Tracking & Export",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \".match-card\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible job card's \".action-btn\" to mark it as Applied"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Applied\" is visible on the same job card's status badge"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the job card still remains visible after the status change"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Status update persists after page reload",
+    "description": "Verifies that after marking a job as Applied, reloading the dashboard still shows the updated status.",
+    "category": "Job Lifecycle Tracking & Export",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \".match-card\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible job card's \".action-btn\" to mark it as Applied"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Applied\" is visible on that job card"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Applied\" is visible on a job card status badge"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Multiple status updates can be performed on different jobs",
+    "description": "Verifies the user can update the status on more than one job card and each reflects its own status change.",
+    "category": "Job Lifecycle Tracking & Export",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \".match-card\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible job card's \".action-btn\" to update its status"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the first job card's status badge text changes from its previous value"
+      },
+      {
+        "type": "action",
+        "description": "Click on a different visible job card's \".action-btn\" to update its status"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the second job card's status badge text changes from its previous value"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Status update control is accessible and clickable for each job card",
+    "description": "Verifies each job card provides an action button that can be interacted with without breaking the page.",
+    "category": "Job Lifecycle Tracking & Export",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \".match-card\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the bottom of the job list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \".match-card .action-btn\" is visible on a job card near the bottom"
+      },
+      {
+        "type": "action",
+        "description": "Click on the visible \".action-btn\" near the bottom"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the clicked job card remains visible and shows a status badge with visible text"
+      }
+    ]
+  }
+]

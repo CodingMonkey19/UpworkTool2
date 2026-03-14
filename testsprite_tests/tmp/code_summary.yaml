@@ -1,0 +1,61 @@
+version: "2"
+type: frontend
+tech_stack:
+  - JavaScript ES2022
+  - HTML5/CSS3
+  - Chrome Extension MV3
+  - Vanilla JS (no framework)
+features:
+  - name: Dashboard Match Display
+    description: Full-page dashboard that polls GET /matches and GET /status from localhost:8484 every 30 seconds. Renders match cards with metadata, client intelligence, AI insights, and an editable proposal studio.
+    files:
+      - extension/dashboard/dashboard.html
+      - extension/dashboard/dashboard.js
+    pages:
+      - path: /dashboard.html
+        description: Main dashboard page showing all matched jobs with scores, AI analysis, client info, and proposal editor
+    interactions:
+      - element: ".status-dot"
+        action: visual indicator
+        description: Shows green dot when server is connected, red when offline
+      - element: "#jobsToday"
+        action: display
+        description: Shows count of jobs processed today
+      - element: "#matchesToday"
+        action: display
+        description: Shows count of matches found today
+      - element: "#lastScan"
+        action: display
+        description: Shows relative time since last scan
+      - element: ".match-card"
+        action: display
+        description: Job match cards with title, score badge, status badge, job details, client intelligence, AI insights, and proposal studio
+      - element: ".action-btn"
+        action: click
+        description: Status update buttons (Mark as Opened, Mark as Applied, Archive) that PATCH /jobs/{id}/status
+      - element: ".copy-btn"
+        action: click
+        description: Copy proposal text to clipboard
+      - element: ".proposal-textarea"
+        action: input
+        description: Editable proposal draft textarea
+      - element: ".empty-state"
+        action: display
+        description: Shows loading/empty/error state messages
+    api_calls:
+      - method: GET
+        url: http://localhost:8484/status
+        description: Polls pipeline status every 30 seconds
+      - method: GET
+        url: http://localhost:8484/matches
+        description: Polls recent matched jobs every 30 seconds
+      - method: PATCH
+        url: http://localhost:8484/jobs/{id}/status
+        description: Updates job lifecycle status when action buttons are clicked
+known_limitations:
+  - issue: Dashboard page is designed to run inside Chrome extension context but also works as standalone page
+    location: extension/dashboard/dashboard.html
+    impact: Can be tested outside extension context since it uses direct fetch() to API
+  - issue: No error toast or feedback when PATCH status update fails
+    location: extension/dashboard/dashboard.js
+    impact: User gets no feedback on failed status updates

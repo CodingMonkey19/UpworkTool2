@@ -6,6 +6,7 @@ Returns jobs sorted descending by score.
 """
 
 import logging
+import math
 import re
 
 logger = logging.getLogger(__name__)
@@ -136,7 +137,6 @@ def _proposal_score(job):
     if count == 0:
         return 1.0
     # Exponential decay: 50 proposals → ~0.05
-    import math
     return math.exp(-count / 15.0)
 
 

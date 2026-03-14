@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"/c/Users/Mega Store/Documents/UpWork Tracking tool-20260314T053451Z-3-001/UpWork Tracking tool\" && powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/create-new-feature.ps1\" -Description \"Upwork job monitoring tool with AI-powered proposal generation using Chrome Extension and Python WAT pipeline\" -Json -ShortName \"upwork-job-monitor\")",
+      "Bash(cd \"/c/Users/Mega Store/Documents/UpWork Tracking tool-20260314T053451Z-3-001/UpWork Tracking tool\" && powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/setup-plan.ps1\" -Json)",
+      "Bash(cd \"/c/Users/Mega Store/Documents/UpWork Tracking tool-20260314T053451Z-3-001/UpWork Tracking tool\" && powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/update-agent-context.ps1\" -AgentType claude)",
+      "Bash(cd \"/c/Users/Mega Store/Documents/UpWork Tracking tool-20260314T053451Z-3-001/UpWork Tracking tool\" && powershell -ExecutionPolicy Bypass -File \".specify/scripts/powershell/check-prerequisites.ps1\" -Json)",
+      "mcp__TestSprite__testsprite_generate_code_and_execute"
+    ]
+  },
+  "enabledPlugins": {
+    "code-review@claude-plugins-official": true
+  }
+}
