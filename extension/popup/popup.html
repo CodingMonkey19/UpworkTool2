@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upwork Job Monitor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #f9fafb;
+      width: 320px;
+      min-height: 200px;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: #14a800; /* Upwork green */
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-title {
+      font-weight: 600;
+      font-size: 14px;
+      flex: 1;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ccc;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+    .status-dot.online  { background: #4ade80; }
+    .status-dot.offline { background: #f87171; }
+
+    /* ── Stats row ── */
+    .stats {
+      display: flex;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 10px 6px;
+      border-right: 1px solid #e5e7eb;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #14a800;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 10px;
+      color: #6b7280;
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Last scan row ── */
+    .last-scan {
+      padding: 6px 14px;
+      font-size: 11px;
+      color: #6b7280;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .last-scan span { color: #374151; font-weight: 500; }
+
+    /* ── Matches list ── */
+    .section-title {
+      padding: 8px 14px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6b7280;
+    }
+
+    .match-list {
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .match-item {
+      padding: 8px 14px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .match-item:hover { background: #f3f4f6; }
+    .match-item:last-child { border-bottom: none; }
+
+    .match-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .match-title {
+      flex: 1;
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 1.3;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .match-score {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .score-high   { background: #dcfce7; color: #15803d; }
+    .score-medium { background: #fef9c3; color: #854d0e; }
+    .score-low    { background: #fee2e2; color: #b91c1c; }
+
+    .match-meta {
+      margin-top: 2px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    /* ── Empty / loading states ── */
+    .empty {
+      padding: 24px 14px;
+      text-align: center;
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      border-top: 1px solid #e5e7eb;
+    }
+    .btn {
+      flex: 1;
+      padding: 5px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 11px;
+      color: #374151;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #f3f4f6; }
+    .btn-primary {
+      background: #14a800;
+      color: #fff;
+      border-color: #14a800;
+    }
+    .btn-primary:hover { background: #119900; }
+
+    /* Scrollbar */
+    .match-list::-webkit-scrollbar { width: 4px; }
+    .match-list::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-title">Upwork Job Monitor</div>
+    <div class="status-dot" id="statusDot"></div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value" id="jobsToday">—</div>
+      <div class="stat-label">Jobs today</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="matchesToday">—</div>
+      <div class="stat-label">Matches</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="scanInterval">30s</div>
+      <div class="stat-label">Interval</div>
+    </div>
+  </div>
+
+  <!-- Last scan -->
+  <div class="last-scan">
+    Last scan: <span id="lastScan">—</span>
+  </div>
+
+  <!-- Recent matches -->
+  <div class="section-title">Recent Matches</div>
+  <div class="match-list" id="matchList">
+    <div class="empty" id="emptyState">Loading…</div>
+  </div>
+
+  <!-- Footer actions -->
+  <div class="footer">
+    <button class="btn" id="btnClear">Clear DB</button>
+    <button class="btn" id="btnOpenUpwork">Open Upwork</button>
+    <button class="btn btn-primary" id="btnRefresh">Refresh</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

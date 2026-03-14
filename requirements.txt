@@ -1,0 +1,7 @@
+flask>=3.0
+flask-cors>=4.0
+python-dotenv>=1.0
+anthropic>=0.40
+plyer>=2.1
+jsonschema>=4.20
+requests>=2.31
